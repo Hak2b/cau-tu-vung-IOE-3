@@ -1,25 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spelling Game: Playground Fun</title>
+    <title>Viết Chính Tả Câu IOE K3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* New Playground Fun theme */
+            /* Playground Fun theme */
             --primary-color: #3498db; /* Blue */
             --primary-dark: #2980b9;
             --accent-color: #f1c40f; /* Yellow */
             --secondary-color: #2ecc71; /* Green */
-            --background-gradient: linear-gradient(135deg, #aed6f1 0%, #d5f5e3 100%); /* Light blue to light green */
+            --background-gradient: linear-gradient(135deg, #aed6f1 0%, #d5f5e3 100%);
             --container-bg: rgba(255, 255, 255, 0.95);
-            --text-color: #2c3e50; /* Dark Blue-Gray */
-            --light-text: #7f8c8d; /* Gray */
-            --success-color: #27ae60; /* Green */
-            --error-color: #e74c3c; /* Red */
+            --text-color: #2c3e50;
+            --light-text: #7f8c8d;
+            --success-color: #27ae60;
+            --error-color: #e74c3c;
             --border-color: #ecf0f1;
             --light-bg-highlight: #e8f6fd;
         }
@@ -33,7 +34,7 @@
             min-height: 100vh;
             margin: 0;
             padding: 10px;
-            overflow: hidden; /* Important for bubble effect */
+            overflow-y: auto;
             color: var(--text-color);
         }
         #effect-container {
@@ -44,7 +45,20 @@
             height: 100%;
             pointer-events: none;
             z-index: 100;
+            overflow: hidden; 
         }
+        /* --- HIỆU ỨNG BONG BÓNG ĐÃ THÊM/SỬA --- */
+        .particle {
+            position: absolute;
+            /* Đặt vị trí ban đầu thấp hơn màn hình */
+            bottom: -50px; 
+            border-radius: 50%;
+            opacity: 0; /* JS sẽ đặt opacity về 1 khi tạo */
+            z-index: 101; 
+            /* LƯU Ý QUAN TRỌNG: Background-color được đặt trong JS */
+        }
+        /* ------------------------------------- */
+
         #game-container {
             text-align: center;
             background: var(--container-bg);
@@ -53,16 +67,24 @@
             border-radius: 24px;
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
             width: 90%;
-            max-width: 680px;
+            max-width: 720px;
             position: relative;
             border: 2px solid #fff;
             z-index: 1;
         }
         h1 {
             font-family: 'Fredoka', sans-serif;
-            font-size: clamp(28px, 6vw, 40px);
+            font-size: clamp(32px, 7vw, 48px);
             margin-bottom: 10px;
-            color: var(--primary-color);
+            color: var(--error-color);
+            font-weight: 700;
+            text-shadow: 1px 1px 0px var(--primary-color);
+        }
+        h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(24px, 5vw, 36px);
+            margin-bottom: 15px;
+            color: var(--primary-dark);
             font-weight: 600;
         }
         p {
@@ -71,38 +93,35 @@
             margin-top: 0;
         }
         #vietnamese-translation {
-            font-size: clamp(18px, 5vw, 22px);
-            font-weight: 600;
+            font-size: clamp(18px, 5vw, 24px);
+            font-weight: 700;
             color: var(--primary-dark);
             margin: 20px 0 10px 0;
-            padding: 10px 15px;
+            padding: 15px 20px;
             background-color: var(--light-bg-highlight);
             border-radius: 12px;
             min-height: 30px;
-            user-select: none; /* Prevent text selection */
+            user-select: none;
         }
         input[type="text"] {
-            padding: 14px 20px;
-            font-size: clamp(16px, 4.5vw, 18px);
+            padding: 16px 22px;
+            font-size: clamp(18px, 5vw, 20px);
             width: 100%;
-            max-width: 500px;
-            margin: 20px 0;
+            max-width: 550px;
+            margin: 20px auto;
             box-sizing: border-box;
             font-family: 'Poppins', sans-serif;
             font-weight: 600;
             background-color: #FFF;
             color: var(--text-color);
             border: 2px solid var(--border-color);
-            border-radius: 10px;
+            border-radius: 12px;
             transition: border-color 0.3s, box-shadow 0.3s;
-        }
-        input[type="text"]::placeholder {
-            color: #bdc3c7;
         }
         input[type="text"]:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 8px rgba(52, 152, 219, 0.5);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.6);
         }
         .button-group {
             display: flex;
@@ -112,8 +131,8 @@
             margin-top: 10px;
         }
         button {
-            padding: 12px 25px;
-            font-size: clamp(15px, 4.2vw, 17px);
+            padding: 16px 30px; 
+            font-size: clamp(16px, 4.5vw, 18px); 
             cursor: pointer;
             color: #fff;
             border: none;
@@ -121,18 +140,18 @@
             font-family: 'Poppins', sans-serif;
             font-weight: 700;
             transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            min-width: 150px;
         }
         .btn-play { background-color: var(--secondary-color); }
         .btn-play:hover:not(:disabled) { background-color: #27ae60; box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4); transform: translateY(-2px); }
-
         .btn-check { background-color: var(--primary-color); }
         .btn-check:hover:not(:disabled) { background-color: var(--primary-dark); box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4); transform: translateY(-2px); }
-        
         .btn-hint { background-color: var(--accent-color); color: var(--text-color); }
         .btn-hint:hover:not(:disabled) { background-color: #f39c12; box-shadow: 0 4px 15px rgba(241, 196, 15, 0.4); transform: translateY(-2px); }
-        
         .btn-reset { background-color: var(--light-text); }
         .btn-reset:hover:not(:disabled) { background-color: #95a5a6; box-shadow: 0 4px 15px rgba(127, 140, 141, 0.4); transform: translateY(-2px); }
+        .btn-topic { background-color: #8e44ad; }
+        .btn-topic:hover:not(:disabled) { background-color: #9b59b6; box-shadow: 0 4px 15px rgba(142, 68, 173, 0.4); transform: translateY(-2px); }
 
         button:disabled {
             background-color: #bdc3c7;
@@ -141,7 +160,7 @@
             transform: none;
         }
         #hint {
-            color: var(--text-color); /* Changed from --light-text for better visibility */
+            color: var(--text-color);
             font-style: italic;
             font-weight: 600;
             margin-top: 15px;
@@ -171,37 +190,8 @@
             margin-top: 15px;
             min-height: 27px;
         }
-        .particle {
-            position: absolute;
-            bottom: -50px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, 0.7);
-            opacity: 0;
-            animation: bubble-rise 4s ease-in-out forwards;
-        }
-        @keyframes bubble-rise {
-            0% {
-                transform: translateY(0) translateX(0) scale(1);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) translateX(var(--x-end)) scale(1.5);
-                opacity: 0;
-            }
-        }
-        .modal {
-            display: none; position: fixed; z-index: 200; left: 0; top: 0; width: 100%; height: 100%;
-            overflow: auto; background-color: rgba(0,0,0,0.7); align-items: center; justify-content: center;
-        }
-        .modal-content {
-            background-color: #fff; color: var(--text-color); margin: auto; padding: 20px; border: 2px solid var(--border-color);
-            width: 90%; max-width: 600px; border-radius: 16px; max-height: 80vh; overflow-y: auto;
-        }
-        .modal-content h2 { color: var(--primary-dark); }
-        .modal-content ul { list-style: none; padding: 0; }
-        .modal-content li { background: var(--light-bg-highlight); border-radius: 8px; padding: 10px; margin-bottom: 10px; text-align: left; border: 1px solid var(--border-color); }
-        .modal-content li strong { color: var(--primary-dark); }
-        .close-button { color: #aaa; float: right; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .correct { color: var(--success-color); }
+        .incorrect { color: var(--error-color); }
         .error-message {
             color: var(--error-color);
             font-weight: 600;
@@ -210,422 +200,751 @@
             font-size: 14px;
             min-height: 20px;
         }
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+        .topic-card {
+            padding: 20px;
+            background: #f7f9fc;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid var(--primary-color);
+            position: relative;
+        }
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        .topic-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        .topic-card p {
+            font-size: 0.95rem;
+            color: var(--light-text);
+            margin-top: 0;
+        }
+        .completed-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        /* Mobile adjustments */
+        @media (max-width: 640px) {
+            #game-container {
+                padding: 20px 15px;
+            }
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            button {
+                width: 100%;
+                min-width: unset;
+            }
+        }
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            padding: 20px;
+        }
+        .modal.open {
+            display: flex;
+        }
+        .modal-content {
+            background-color: var(--container-bg);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            text-align: left;
+        }
+        .modal-content h2 {
+            text-align: center;
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 25px;
+            font-size: 30px;
+            font-weight: bold;
+            color: var(--light-text);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .close-button:hover {
+            color: var(--error-color);
+        }
+        #mistakeList {
+            list-style-type: none;
+            padding: 0;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        #mistakeList li {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        #mistakeList li:last-child {
+            border-bottom: none;
+        }
     </style>
 </head>
 <body>
     <div id="effect-container"></div>
     <div id="game-container">
-        <h1>Welcome to Playground Fun!</h1>
-        <p>Please enter your name to start.</p>
-        <input type="text" id="playerNameInput" placeholder="Your Name">
-        <!-- New element to show error message instead of an alert -->
+        <!-- Initial Load Content -->
+        <h1>Viết Chính Tả Câu Dùng Từ Vựng IOE K3</h1>
+        <p class="text-lg text-gray-700 font-semibold mb-5">
+            Luyện nghe và viết chính tả câu tiếng Anh theo chủ đề.
+        </p>
+        <p>Vui lòng nhập tên để bắt đầu:</p>
+        <input type="text" id="playerNameInput" placeholder="Tên của bạn">
         <p id="name-error" class="error-message"></p>
-        <button class="btn-check" onclick="submitName()">Start Game</button>
+        <button class="btn-check" onclick="submitName()">Bắt đầu</button>
     </div>
 
+    <!-- Modals -->
     <div id="reviewModal" class="modal">
         <div class="modal-content">
             <span class="close-button" onclick="closeReviewModal()">&times;</span>
-            <h2>Review Your Mistakes</h2>
+            <h2>Xem Lại Lỗi Sai</h2>
             <ul id="mistakeList"></ul>
+            <div class="button-group mt-5">
+                <!-- Buttons dynamically generated -->
+            </div>
         </div>
     </div>
 
     <script>
-        const sentences = [
-            // School things
-            { en: "This is my book.", vi: "Đây là cuốn sách của tôi." },
-            { en: "I sit on a chair.", vi: "Tôi ngồi trên một cái ghế." },
-            { en: "I have an eraser.", vi: "Tôi có một cục tẩy." },
-            { en: "This is a pen.", vi: "Đây là một cây bút mực." },
-            { en: "I have a pencil.", vi: "Tôi có một cây bút chì." },
-            { en: "The table is big.", vi: "Cái bàn thì to." },
-            { en: "This is my desk.", vi: "Đây là bàn học của tôi." },
-            { en: "The bookcase is full.", vi: "Cái tủ sách đã đầy." },
-            { en: "I write in my notebook.", vi: "Tôi viết vào vở." },
-            { en: "This is my ruler.", vi: "Đây là cây thước của tôi." },
-            { en: "The pupil is happy.", vi: "Học sinh rất vui." },
-            { en: "The teacher is kind.", vi: "Giáo viên rất tử tế." },
-            { en: "This is my bag.", vi: "Đây là cặp sách của tôi." },
-            { en: "I see a board.", vi: "Tôi thấy một cái bảng." },
-            { en: "We write with chalk.", vi: "Chúng tôi viết bằng phấn." },
+        // Dữ liệu câu hỏi được chia theo Chủ đề (Topics)
+        const TOPICS_DATA = {
+            topic1: {
+                name: "Chủ Đề 1: Trường Học & Nhà Cửa",
+                sentences: [
+                    { en: "This is my book.", vi: "Đây là cuốn sách của tôi." },
+                    { en: "I sit on a chair.", vi: "Tôi ngồi trên một cái ghế." },
+                    { en: "I have an eraser.", vi: "Tôi có một cục tẩy." },
+                    { en: "This is a pen.", vi: "Đây là một cây bút mực." },
+                    { en: "I have a pencil.", vi: "Tôi có một cây bút chì." },
+                    { en: "The table is big.", vi: "Cái bàn thì to." },
+                    { en: "This is my desk.", vi: "Đây là bàn học của tôi." },
+                    { en: "The bookcase is full.", vi: "Cái tủ sách đã đầy." },
+                    { en: "I write in my notebook.", vi: "Tôi viết vào vở." },
+                    { en: "This is my ruler.", vi: "Đây là cây thước của tôi." },
+                    { en: "The pupil is happy.", vi: "Học sinh rất vui." },
+                    { en: "The teacher is kind.", vi: "Giáo viên rất tử tế." },
+                    { en: "This is my bag.", vi: "Đây là cặp sách của tôi." },
+                    { en: "I see a board.", vi: "Tôi thấy một cái bảng." },
+                    { en: "We write with chalk.", vi: "Chúng tôi viết bằng phấn." },
+                    { en: "I take a bath.", vi: "Tôi tắm bồn." },
+                    { en: "This is the bathroom.", vi: "Đây là phòng tắm." },
+                    { en: "I sleep on a bed.", vi: "Tôi ngủ trên giường." },
+                    { en: "This is my bedroom.", vi: "Đây là phòng ngủ của tôi." },
+                    { en: "The wardrobe is big.", vi: "Tủ quần áo lớn." },
+                    { en: "I see a clock.", vi: "Tôi thấy một cái đồng hồ." },
+                    { en: "This is the dining room.", vi: "Đây là phòng ăn." },
+                    { en: "This is the kitchen.", vi: "Đây là nhà bếp." },
+                    { en: "The lamp is on.", vi: "Cái đèn đang bật." },
+                    { en: "This is the living room.", vi: "Đây là phòng khách." },
+                    { en: "The mat is on the floor.", vi: "Tấm thảm ở trên sàn." },
+                    { en: "I see a mirror.", vi: "Tôi thấy một cái gương." },
+                    { en: "This is my phone.", vi: "Đây là điện thoại của tôi." },
+                    { en: "I see a picture.", vi: "Tôi thấy một bức tranh." },
+                    { en: "This is my room.", vi: "Đây là phòng của tôi." }
+                ]
+            },
+            topic2: {
+                name: "Chủ Đề 2: Gia Đình & Tính Cách",
+                sentences: [
+                    { en: "The baby is small.", vi: "Em bé nhỏ." },
+                    { en: "My brother is tall.", vi: "Anh trai tôi cao." },
+                    { en: "My sister is nice.", vi: "Chị gái tôi tốt bụng." },
+                    { en: "My cousin is funny.", vi: "Anh/chị họ của tôi hài hước." },
+                    { en: "My father is strong.", vi: "Bố tôi khỏe." },
+                    { en: "My mother is kind.", vi: "Mẹ tôi tử tế." },
+                    { en: "My grandfather is old.", vi: "Ông của tôi già rồi." },
+                    { en: "My grandmother is sweet.", vi: "Bà của tôi ngọt ngào." },
+                    { en: "My uncle is tall.", vi: "Chú/cậu của tôi cao." },
+                    { en: "My aunt is beautiful.", vi: "Dì/cô của tôi xinh đẹp." },
+                    { en: "The boy is young.", vi: "Cậu bé còn trẻ." },
+                    { en: "The man is old.", vi: "Người đàn ông già rồi." },
+                    { en: "The girl is beautiful.", vi: "Cô bé thật xinh đẹp." },
+                    { en: "The dog is ugly.", vi: "Con chó thì xấu xí." },
+                    { en: "The cat is thin.", vi: "Con mèo gầy." },
+                    { en: "The pig is fat.", vi: "Con lợn béo." },
+                    { en: "The house is big.", vi: "Ngôi nhà lớn." },
+                    { en: "The bag is small.", vi: "Chiếc túi nhỏ." },
+                    { en: "The room is clean.", vi: "Căn phòng sạch sẽ." },
+                    { en: "The shirt is dirty.", vi: "Chiếc áo bẩn." },
+                    { en: "The boy is sad.", vi: "Cậu bé buồn." },
+                    { en: "The girl is happy.", vi: "Cô bé vui vẻ." },
+                    { en: "The ruler is short.", vi: "Cây thước ngắn." },
+                    { en: "The rope is long.", vi: "Sợi dây dài." },
+                    { en: "I can dance.", vi: "Tôi có thể nhảy." },
+                    { en: "I listen to music.", vi: "Tôi nghe nhạc." },
+                    { en: "I read a book.", vi: "Tôi đọc sách." },
+                    { en: "I sit down.", vi: "Tôi ngồi xuống." },
+                    { en: "I stand up.", vi: "Tôi đứng lên." }
+                ]
+            },
+            topic3: {
+                name: "Chủ Đề 3: Động Vật & Phương Tiện",
+                sentences: [
+                    { en: "The bear is big.", vi: "Con gấu to." },
+                    { en: "A bird can fly.", vi: "Một con chim có thể bay." },
+                    { en: "The cat is on the bed.", vi: "Con mèo ở trên giường." },
+                    { en: "A chicken is in the yard.", vi: "Một con gà ở trong sân." },
+                    { en: "The crocodile is green.", vi: "Con cá sấu màu xanh lá cây." },
+                    { en: "A hippo is in the water.", vi: "Một con hà mã ở trong nước." },
+                    { en: "The dog is my pet.", vi: "Con chó là thú cưng của tôi." },
+                    { en: "A dolphin can swim.", vi: "Một con cá heo có thể bơi." },
+                    { en: "The duck is yellow.", vi: "Con vịt màu vàng." },
+                    { en: "The elephant is strong.", vi: "Con voi khỏe mạnh." },
+                    { en: "A fish can swim.", vi: "Một con cá có thể bơi." },
+                    { en: "The giraffe is tall.", vi: "Con hươu cao cổ cao." },
+                    { en: "The horse can run.", vi: "Con ngựa có thể chạy." },
+                    { en: "The lion is brave.", vi: "Con sư tử dũng cảm." },
+                    { en: "The monkey climbs.", vi: "Con khỉ trèo cây." },
+                    { en: "The mouse is small.", vi: "Con chuột nhỏ." },
+                    { en: "The snake is long.", vi: "Con rắn dài." },
+                    { en: "The tiger is fast.", vi: "Con hổ nhanh." },
+                    { en: "I see a bike.", vi: "Tôi thấy một chiếc xe đạp." },
+                    { en: "The boat is on the river.", vi: "Chiếc thuyền ở trên sông." },
+                    { en: "I go by bus.", vi: "Tôi đi bằng xe buýt." },
+                    { en: "The helicopter can fly.", vi: "Trực thăng có thể bay." },
+                    { en: "The lorry is big.", vi: "Xe tải lớn." },
+                    { en: "The motorbike is fast.", vi: "Xe máy nhanh." },
+                    { en: "The plane is in the sky.", vi: "Máy bay ở trên trời." },
+                    { en: "I ride a bicycle.", vi: "Tôi đi xe đạp." },
+                    { en: "The car is blue.", vi: "Cái xe hơi màu xanh." },
+                    { en: "The train is long.", vi: "Chuyến tàu dài." }
+                ]
+            },
+            topic4: {
+                name: "Chủ Đề 4: Đồ Chơi, Thức Ăn & Trang Phục",
+                sentences: [
+                    { en: "The ball is red.", vi: "Quả bóng màu đỏ." },
+                    { en: "This is my camera.", vi: "Đây là máy ảnh của tôi." },
+                    { en: "I have a computer.", vi: "Tôi có một cái máy tính." },
+                    { en: "The cupboard is brown.", vi: "Cái tủ chén màu nâu." },
+                    { en: "The doll is pretty.", vi: "Con búp bê thật xinh." },
+                    { en: "The kite can fly.", vi: "Cái diều có thể bay." },
+                    { en: "This is a robot.", vi: "Đây là một con rô-bốt." },
+                    { en: "I eat an apple.", vi: "Tôi ăn một quả táo." },
+                    { en: "I like banana.", vi: "Tôi thích chuối." },
+                    { en: "I eat bread.", vi: "Tôi ăn bánh mì." },
+                    { en: "This is a grape.", vi: "Đây là một chùm nho." },
+                    { en: "I like watermelon.", vi: "Tôi thích dưa hấu." },
+                    { en: "I eat a hamburger.", vi: "Tôi ăn một cái bánh hăm-bơ-gơ." },
+                    { en: "This is a cake.", vi: "Đây là một cái bánh ga-tô." },
+                    { en: "I eat a cookie.", vi: "Tôi ăn một cái bánh quy." },
+                    { en: "I like chocolate.", vi: "Tôi thích sô-cô-la." },
+                    { en: "I eat ice-cream.", vi: "Tôi ăn kem." },
+                    { en: "I eat an orange.", vi: "Tôi ăn một quả cam." },
+                    { en: "I like pineapple.", vi: "Tôi thích dứa." },
+                    { en: "This is a potato.", vi: "Đây là một củ khoai tây." },
+                    { en: "I like strawberry.", vi: "Tôi thích dâu tây." },
+                    { en: "I wear a dress.", vi: "Tôi mặc một chiếc váy." },
+                    { en: "I wear a hat.", vi: "Tôi đội một cái mũ." },
+                    { en: "This is my jacket.", vi: "Đây là áo khoác của tôi." },
+                    { en: "I like my shirt.", vi: "Tôi thích chiếc áo sơ mi của mình." },
+                    { en: "These are my shoes.", vi: "Đây là đôi giày của tôi." },
+                    { en: "I wear shorts.", vi: "Tôi mặc quần soóc." },
+                    { en: "I wear trousers.", vi: "Tôi mặc quần tây." }
+                ]
+            }
+        };
 
-            // Toys and things
-            { en: "The ball is red.", vi: "Quả bóng màu đỏ." },
-            { en: "I ride a bicycle.", vi: "Tôi đi xe đạp." },
-            { en: "This is my camera.", vi: "Đây là máy ảnh của tôi." },
-            { en: "The car is blue.", vi: "Cái xe hơi màu xanh." },
-            { en: "I have a computer.", vi: "Tôi có một cái máy tính." },
-            { en: "The cupboard is brown.", vi: "Cái tủ chén màu nâu." },
-            { en: "The doll is pretty.", vi: "Con búp bê thật xinh." },
-            { en: "The kite can fly.", vi: "Cái diều có thể bay." },
-            { en: "This is a robot.", vi: "Đây là một con rô-bốt." },
-            { en: "The train is long.", vi: "Chuyến tàu dài." },
-            { en: "This is my watch.", vi: "Đây là chiếc đồng hồ của tôi." },
+        const MAX_AUTOPLAY_COUNT = 3; // Số lần tự động đọc tối đa
+        const AUTOPLAY_DELAY_MS = 5000; // Thời gian chờ giữa các lần tự động phát
 
-            // Family
-            { en: "The baby is small.", vi: "Em bé nhỏ." },
-            { en: "My brother is tall.", vi: "Anh trai tôi cao." },
-            { en: "My sister is nice.", vi: "Chị gái tôi tốt bụng." },
-            { en: "My cousin is funny.", vi: "Anh/chị họ của tôi hài hước." },
-            { en: "My father is strong.", vi: "Bố tôi khỏe." },
-            { en: "My mother is kind.", vi: "Mẹ tôi tử tế." },
-            { en: "My grandfather is old.", vi: "Ông của tôi già rồi." },
-            { en: "My grandmother is sweet.", vi: "Bà của tôi ngọt ngào." },
-            { en: "My uncle is tall.", vi: "Chú/cậu của tôi cao." },
-            { en: "My aunt is beautiful.", vi: "Dì/cô của tôi xinh đẹp." },
-
-            // Adjectives
-            { en: "The boy is young.", vi: "Cậu bé còn trẻ." },
-            { en: "The man is old.", vi: "Người đàn ông già rồi." },
-            { en: "The girl is beautiful.", vi: "Cô bé thật xinh đẹp." },
-            { en: "The dog is ugly.", vi: "Con chó thì xấu xí." },
-            { en: "The cat is thin.", vi: "Con mèo gầy." },
-            { en: "The pig is fat.", vi: "Con lợn béo." },
-            { en: "The house is big.", vi: "Ngôi nhà lớn." },
-            { en: "The bag is small.", vi: "Chiếc túi nhỏ." },
-            { en: "The room is clean.", vi: "Căn phòng sạch sẽ." },
-            { en: "The shirt is dirty.", vi: "Chiếc áo bẩn." },
-            { en: "The boy is sad.", vi: "Cậu bé buồn." },
-            { en: "The girl is happy.", vi: "Cô bé vui vẻ." },
-            { en: "The ruler is short.", vi: "Cây thước ngắn." },
-            { en: "The rope is long.", vi: "Sợi dây dài." },
-
-            // Animals
-            { en: "The bear is big.", vi: "Con gấu to." },
-            { en: "A bird can fly.", vi: "Một con chim có thể bay." },
-            { en: "The cat is on the bed.", vi: "Con mèo ở trên giường." },
-            { en: "A chicken is in the yard.", vi: "Một con gà ở trong sân." },
-            { en: "The crocodile is green.", vi: "Con cá sấu màu xanh lá cây." },
-            { en: "A hippo is in the water.", vi: "Một con hà mã ở trong nước." },
-            { en: "The dog is my pet.", vi: "Con chó là thú cưng của tôi." },
-            { en: "A dolphin can swim.", vi: "Một con cá heo có thể bơi." },
-            { en: "The duck is yellow.", vi: "Con vịt màu vàng." },
-            { en: "The elephant is strong.", vi: "Con voi khỏe mạnh." },
-            { en: "A fish can swim.", vi: "Một con cá có thể bơi." },
-            { en: "The giraffe is tall.", vi: "Con hươu cao cổ cao." },
-            { en: "The horse can run.", vi: "Con ngựa có thể chạy." },
-            { en: "The lion is brave.", vi: "Con sư tử dũng cảm." },
-            { en: "The monkey climbs.", vi: "Con khỉ trèo cây." },
-            { en: "The mouse is small.", vi: "Con chuột nhỏ." },
-            { en: "The snake is long.", vi: "Con rắn dài." },
-            { en: "The tiger is fast.", vi: "Con hổ nhanh." },
-
-            // Body
-            { en: "This is my arm.", vi: "Đây là cánh tay của tôi." },
-            { en: "This is my ear.", vi: "Đây là tai của tôi." },
-            { en: "This is my eye.", vi: "Đây là mắt của tôi." },
-            { en: "This is my face.", vi: "Đây là khuôn mặt của tôi." },
-            { en: "This is my foot.", vi: "Đây là bàn chân của tôi." },
-            { en: "These are my feet.", vi: "Đây là hai bàn chân của tôi." },
-            { en: "This is my hair.", vi: "Đây là tóc của tôi." },
-            { en: "This is my hand.", vi: "Đây là bàn tay của tôi." },
-            { en: "This is my head.", vi: "Đây là đầu của tôi." },
-            { en: "This is my leg.", vi: "Đây là chân của tôi." },
-            { en: "This is my mouth.", vi: "Đây là miệng của tôi." },
-            { en: "This is my neck.", vi: "Đây là cổ của tôi." },
-            { en: "This is my nose.", vi: "Đây là mũi của tôi." },
-            { en: "This is my shoulder.", vi: "Đây là vai của tôi." },
-            { en: "The cat has a tail.", vi: "Con mèo có một cái đuôi." },
-            { en: "This is my tooth.", vi: "Đây là một chiếc răng của tôi." },
-            { en: "These are my teeth.", vi: "Đây là hàm răng của tôi." },
-
-            // Clothes
-            { en: "This is my dress.", vi: "Đây là chiếc váy của tôi." },
-            { en: "I wear a hat.", vi: "Tôi đội một cái mũ." },
-            { en: "This is my jacket.", vi: "Đây là áo khoác của tôi." },
-            { en: "I like my shirt.", vi: "Tôi thích chiếc áo sơ mi của mình." },
-            { en: "These are my shoes.", vi: "Đây là đôi giày của tôi." },
-            { en: "I wear shorts.", vi: "Tôi mặc quần soóc." },
-            { en: "This is my skirt.", vi: "Đây là chiếc váy của tôi." },
-            { en: "These are my socks.", vi: "Đây là đôi tất của tôi." },
-            { en: "This is my sweater.", vi: "Đây là áo len của tôi." },
-            { en: "I wear trousers.", vi: "Tôi mặc quần tây." },
-            { en: "This is my t-shirt.", vi: "Đây là áo phông của tôi." },
-
-            // Transport
-            { en: "I see a bike.", vi: "Tôi thấy một chiếc xe đạp." },
-            { en: "The boat is on the river.", vi: "Chiếc thuyền ở trên sông." },
-            { en: "I go by bus.", vi: "Tôi đi bằng xe buýt." },
-            { en: "The helicopter can fly.", vi: "Trực thăng có thể bay." },
-            { en: "The lorry is big.", vi: "Xe tải lớn." },
-            { en: "The motorbike is fast.", vi: "Xe máy nhanh." },
-            { en: "The plane is in the sky.", vi: "Máy bay ở trên trời." },
-
-            // Actions
-            { en: "I can dance.", vi: "Tôi có thể nhảy." },
-            { en: "I can drive a car.", vi: "Tôi có thể lái xe hơi." },
-            { en: "Birds can fly.", vi: "Chim có thể bay." },
-            { en: "I listen to music.", vi: "Tôi nghe nhạc." },
-            { en: "They match the cards.", vi: "Họ ghép các thẻ bài." },
-            { en: "I play badminton.", vi: "Tôi chơi cầu lông." },
-            { en: "We play basketball.", vi: "Chúng tôi chơi bóng rổ." },
-            { en: "They play football.", vi: "Họ chơi bóng đá." },
-            { en: "I play tennis.", vi: "Tôi chơi quần vợt." },
-            { en: "He can play the guitar.", vi: "Anh ấy có thể chơi ghi-ta." },
-            { en: "She can play the piano.", vi: "Cô ấy có thể chơi piano." },
-            { en: "I can point at the board.", vi: "Tôi có thể chỉ vào bảng." },
-            { en: "I read a book.", vi: "Tôi đọc sách." },
-            { en: "I can ride a bike.", vi: "Tôi có thể đi xe đạp." },
-            { en: "I watch TV.", vi: "Tôi xem TV." },
-            { en: "I can say hello.", vi: "Tôi có thể nói xin chào." },
-            { en: "I can sing a song.", vi: "Tôi có thể hát một bài hát." },
-            { en: "I sit down.", vi: "Tôi ngồi xuống." },
-            { en: "I stand up.", vi: "Tôi đứng lên." },
-            { en: "I can swim.", vi: "Tôi có thể bơi." },
-            { en: "They talk.", vi: "Họ nói chuyện." },
-            { en: "We walk to school.", vi: "Chúng tôi đi bộ đến trường." },
-
-            // House and furniture
-            { en: "This is an armchair.", vi: "Đây là một chiếc ghế bành." },
-            { en: "I take a bath.", vi: "Tôi tắm bồn." },
-            { en: "This is the bathroom.", vi: "Đây là phòng tắm." },
-            { en: "I sleep on a bed.", vi: "Tôi ngủ trên giường." },
-            { en: "This is my bedroom.", vi: "Đây là phòng ngủ của tôi." },
-            { en: "The wardrobe is big.", vi: "Tủ quần áo lớn." },
-            { en: "I see a clock.", vi: "Tôi thấy một cái đồng hồ." },
-            { en: "This is the dining room.", vi: "Đây là phòng ăn." },
-            { en: "This is the kitchen.", vi: "Đây là nhà bếp." },
-            { en: "The lamp is on.", vi: "Cái đèn đang bật." },
-            { en: "This is the living room.", vi: "Đây là phòng khách." },
-            { en: "The mat is on the floor.", vi: "Tấm thảm ở trên sàn." },
-            { en: "I see a mirror.", vi: "Tôi thấy một cái gương." },
-            { en: "This is my phone.", vi: "Đây là điện thoại của tôi." },
-            { en: "I see a picture.", vi: "Tôi thấy một bức tranh." },
-            { en: "This is my room.", vi: "Đây là phòng của tôi." },
-            { en: "I sit on the sofa.", vi: "Tôi ngồi trên ghế sô-fa." },
-
-            // Food
-            { en: "I eat an apple.", vi: "Tôi ăn một quả táo." },
-            { en: "I like banana.", vi: "Tôi thích chuối." },
-            { en: "I eat bread.", vi: "Tôi ăn bánh mì." },
-            { en: "This is a grape.", vi: "Đây là một chùm nho." },
-            { en: "I like watermelon.", vi: "Tôi thích dưa hấu." },
-            { en: "I eat a hamburger.", vi: "Tôi ăn một cái bánh hăm-bơ-gơ." },
-            { en: "This is a cake.", vi: "Đây là một cái bánh ga-tô." },
-            { en: "I eat a cookie.", vi: "Tôi ăn một cái bánh quy." },
-            { en: "I like chocolate.", vi: "Tôi thích sô-cô-la." },
-            { en: "I eat ice-cream.", vi: "Tôi ăn kem." },
-            { en: "I eat an orange.", vi: "Tôi ăn một quả cam." },
-            { en: "I like pineapple.", vi: "Tôi thích dứa." },
-            { en: "This is a potato.", vi: "Đây là một củ khoai tây." },
-            { en: "I like strawberry.", vi: "Tôi thích dâu tây." },
-            { en: "I eat a tomato.", vi: "Tôi ăn một quả cà chua." }
-        ];
         let playerName = '';
-        let incorrectAnswers = [];
+        let currentTopicId = null;
+        let currentTopicSentences = [];
         let currentSentenceIndex = 0;
         let completedCount = 0;
         let isPlaying = false;
-        let autoPlayInterval;
+        let autoPlayInterval = null;
         let wrongAttempts = 0;
-        const TOTAL_SENTENCES = sentences.length;
+        let autoPlayCount = 0; // Biến đếm số lần tự động đọc
 
+        // Sử dụng localStorage để lưu trữ tiến độ hoàn thành chủ đề
+        const completedTopics = JSON.parse(localStorage.getItem('completedTopics') || '{}');
+        const incorrectAnswers = JSON.parse(localStorage.getItem('incorrectAnswers') || '{}');
+
+        /**
+         * Lưu trạng thái tiến trình game vào localStorage.
+         */
+        function saveProgress() {
+            localStorage.setItem('completedTopics', JSON.stringify(completedTopics));
+            localStorage.setItem('incorrectAnswers', JSON.stringify(incorrectAnswers));
+        }
+
+        /**
+         * Tạo hiệu ứng bong bóng khi trả lời đúng.
+         */
         function showBubbleEffect() {
             const container = document.getElementById('effect-container');
-            for (let i = 0; i < 25; i++) {
+            if (!container) return; 
+
+            // Mảng màu sắc rực rỡ cho bong bóng
+            const colors = ['#f1c40f', '#e67e22', '#e74c3c', '#9b59b6', '#3498db', '#2ecc71', '#ff007f', '#00bcd4'];
+
+            for (let i = 0; i < 35; i++) { // Tăng số lượng bong bóng
                 const bubble = document.createElement('div');
                 bubble.className = 'particle';
                 container.appendChild(bubble);
 
-                const size = Math.random() * 30 + 10;
+                const size = Math.random() * 20 + 10; // Kích thước ngẫu nhiên từ 10px đến 30px
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
                 bubble.style.width = `${size}px`;
                 bubble.style.height = `${size}px`;
-                bubble.style.left = `${Math.random() * 100}vw`;
-                bubble.style.setProperty('--x-end', `${(Math.random() - 0.5) * 200}px`);
-                bubble.style.background = `hsla(${Math.random() * 360}, 70%, 80%, 0.5)`;
+                // FIX QUAN TRỌNG: Thiết lập màu nền cho bong bóng để chúng hiện lên!
+                bubble.style.backgroundColor = color; 
                 
-                const animation = bubble.animate([
-                    { bottom: '-50px', opacity: 1 },
-                    { bottom: '100vh', opacity: 0 }
+                // Vị trí xuất phát ngẫu nhiên gần cuối màn hình (để hiệu ứng bay lên đẹp hơn)
+                bubble.style.left = `${Math.random() * 80 + 10}vw`; // Vị trí 10% đến 90% chiều rộng
+                
+                // Đảm bảo bong bóng được hiển thị ban đầu
+                bubble.style.opacity = '1';
+                
+                // Dùng Web Animations API để animation mượt hơn
+                bubble.animate([
+                    { transform: 'translate(0, 0)', opacity: 1 },
+                    { 
+                        // Bay lên ngẫu nhiên và lệch trái/phải
+                        transform: `translate(${(Math.random() - 0.5) * 500}px, -100vh) scale(0.1)`, 
+                        opacity: 0 
+                    }
                 ], {
                     duration: Math.random() * 3000 + 4000,
-                    easing: 'ease-in-out',
-                    delay: Math.random() * 500
-                });
-                
-                animation.onfinish = () => bubble.remove();
+                    easing: 'ease-out',
+                    delay: Math.random() * 100
+                }).onfinish = () => bubble.remove();
             }
         }
 
-        function playSentence() {
-            if (!isPlaying && sentences[currentSentenceIndex]) {
+        /**
+         * Cập nhật văn bản trên nút nghe lại.
+         */
+        function updatePlayButtonText() {
+            const playSoundBtn = document.getElementById('playSoundBtn');
+            if (playSoundBtn) {
+                if (autoPlayCount >= MAX_AUTOPLAY_COUNT) {
+                    playSoundBtn.textContent = '▶ Nghe lại';
+                } else {
+                    const remaining = MAX_AUTOPLAY_COUNT - autoPlayCount;
+                    playSoundBtn.textContent = `▶ Nghe lại (${remaining} lượt tự động)`;
+                }
+            }
+        }
+
+        /**
+         * Phát âm câu tiếng Anh hiện tại.
+         * @param {boolean} isManual - Xác định xem đây là hành động bấm nút hay tự động phát.
+         */
+        function playSentence(isManual = false) {
+            
+            // Nếu không phải là hành động bấm nút và đã vượt quá số lần tự động cho phép, thì dừng.
+            if (!isManual && autoPlayCount >= MAX_AUTOPLAY_COUNT) {
+                stopAutoPlay();
+                updatePlayButtonText();
+                return;
+            }
+
+            if (!isPlaying && currentTopicSentences[currentSentenceIndex]) {
                 isPlaying = true;
-                const utterance = new SpeechSynthesisUtterance(sentences[currentSentenceIndex].en);
+                if (!isManual) {
+                    autoPlayCount++;
+                }
+                updatePlayButtonText();
+                
+                const sentenceText = currentTopicSentences[currentSentenceIndex].en;
+                const utterance = new SpeechSynthesisUtterance(sentenceText);
                 utterance.lang = 'en-US';
                 utterance.rate = 0.9;
-                utterance.onend = () => { isPlaying = false; };
+                
+                // Cập nhật trạng thái sau khi đọc xong
+                utterance.onend = () => { 
+                    isPlaying = false; 
+                    if (!isManual && autoPlayCount >= MAX_AUTOPLAY_COUNT) {
+                        // Tắt tự động phát nếu đã hết lượt
+                        stopAutoPlay();
+                    }
+                    updatePlayButtonText(); // Cập nhật lại trạng thái nút
+                };
+                
                 speechSynthesis.speak(utterance);
             }
         }
 
+        /**
+         * Bắt đầu tự động phát âm định kỳ.
+         */
         function startAutoPlay() {
-            if (autoPlayInterval) clearInterval(autoPlayInterval);
-            autoPlayInterval = setInterval(() => { if (!isPlaying) playSentence(); }, 5000);
+            // Đảm bảo chỉ bắt đầu nếu chưa hết lượt tự động
+            if (autoPlayCount >= MAX_AUTOPLAY_COUNT) return;
+            
+            stopAutoPlay(); // Xóa interval cũ nếu có
+            
+            autoPlayInterval = setInterval(() => { 
+                // Chỉ phát nếu không có âm thanh nào đang phát
+                if (!isPlaying) {
+                    playSentence(false); 
+                }
+            }, AUTOPLAY_DELAY_MS);
         }
 
         function stopAutoPlay() {
-            if (autoPlayInterval) clearInterval(autoPlayInterval);
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+            }
         }
 
+        /**
+         * Chuẩn hóa chuỗi văn bản để so sánh chính xác hơn.
+         */
+        const normalizeApostrophes = (str) => str.replace(/[’‘`]/g, "'").toLowerCase().replace(/[^a-z0-9\s.,?!']/g, '').trim();
+        
+        /**
+         * Kiểm tra câu trả lời của người dùng.
+         */
         function checkAnswer() {
             const checkBtn = document.getElementById('checkBtn');
-            if (checkBtn.disabled) return;
-            const userInput = document.getElementById('userInput').value.trim();
-            const result = document.getElementById('result');
-            const currentSentence = sentences[currentSentenceIndex];
-            const normalizeApostrophes = (str) => str.replace(/[’‘`]/g, "'");
+            const userInputEl = document.getElementById('userInput');
+            if (!checkBtn || !userInputEl || checkBtn.disabled) return;
 
-            if (normalizeApostrophes(userInput) === normalizeApostrophes(currentSentence.en)) {
+            const userInput = userInputEl.value.trim();
+            const result = document.getElementById('result');
+            const currentSentence = currentTopicSentences[currentSentenceIndex];
+
+            // Xử lý trường hợp người dùng chưa nhập gì
+            if (!userInput) {
+                result.textContent = "Vui lòng gõ câu trả lời trước khi kiểm tra!";
+                result.className = 'incorrect';
+                return;
+            }
+
+            const normalizedInput = normalizeApostrophes(userInput);
+            const normalizedCorrect = normalizeApostrophes(currentSentence.en);
+
+            if (normalizedInput === normalizedCorrect) {
                 stopAutoPlay();
+                speechSynthesis.cancel();
                 checkBtn.disabled = true;
                 document.getElementById('hintBtn').disabled = true;
                 document.getElementById('playSoundBtn').disabled = true;
-                result.textContent = "Chính xác!";
+                
+                result.textContent = "Chính xác! Chuẩn bị sang câu tiếp theo...";
                 result.className = 'correct';
-                showBubbleEffect();
+                // ĐÃ SỬA: Kích hoạt hiệu ứng bong bóng
+                showBubbleEffect(); 
+
                 if (wrongAttempts < 2) {
                     completedCount++;
-                    document.getElementById('score-counter').textContent = `Điểm: ${completedCount}`;
                 }
                 wrongAttempts = 0;
+
                 setTimeout(() => {
                     currentSentenceIndex++;
-                    if (currentSentenceIndex >= TOTAL_SENTENCES) {
-                        let reviewButtonHTML = '';
-                        if (incorrectAnswers.length > 0) {
-                            reviewButtonHTML = `<button class="btn-hint" onclick="showReviewModal()">Xem lại lỗi sai</button>`;
-                        }
-                        document.getElementById('game-container').innerHTML = `<h1>Chúc mừng, ${playerName}!</h1><p>Bạn đã đạt được ${completedCount} trên ${TOTAL_SENTENCES} điểm!</p><div class="button-group"><button class="btn-check" onclick="resetGame()">Chơi lại</button>${reviewButtonHTML}</div>`;
-                    } else {
-                        updateGameScreen();
-                        playSentence();
-                        startAutoPlay();
-                    }
+                    handleGameProgression();
                 }, 2000);
             } else {
                 wrongAttempts++;
-                result.textContent = `Không đúng, thử lại nhé! (Còn ${3 - wrongAttempts} lần thử)`;
-                result.className = 'incorrect';
+                
+                if (wrongAttempts <= 3) {
+                    result.textContent = `Không đúng, thử lại nhé! (Còn ${3 - wrongAttempts} lần thử)`;
+                    result.className = 'incorrect';
+                }
+                
                 if (wrongAttempts >= 3) {
-                    stopAutoPlay();
-                    checkBtn.disabled = true;
-                    document.getElementById('hintBtn').disabled = true;
-                    document.getElementById('playSoundBtn').disabled = true;
-                    if (!incorrectAnswers.some(item => item.en === currentSentence.en)) {
-                        incorrectAnswers.push(currentSentence);
+                    // Ghi lại lỗi sai cho chủ đề hiện tại
+                    if (!incorrectAnswers[currentTopicId]) {
+                        incorrectAnswers[currentTopicId] = [];
                     }
+                    if (!incorrectAnswers[currentTopicId].some(item => item.en === currentSentence.en)) {
+                        incorrectAnswers[currentTopicId].push(currentSentence);
+                    }
+                    saveProgress();
+
                     wrongAttempts = 0;
-                    result.textContent = "Chuyển sang câu tiếp theo...";
+                    
+                    result.textContent = "Không thành công. Đã lưu câu này vào mục ôn tập. Chuyển sang câu tiếp theo...";
+                    
                     setTimeout(() => {
                         currentSentenceIndex++;
-                        if (currentSentenceIndex >= TOTAL_SENTENCES) {
-                            let reviewButtonHTML = '';
-                            if (incorrectAnswers.length > 0) {
-                                reviewButtonHTML = `<button class="btn-hint" onclick="showReviewModal()">Xem lại lỗi sai</button>`;
-                            }
-                            document.getElementById('game-container').innerHTML = `<h1>Trò chơi kết thúc, ${playerName}!</h1><p>Bạn đã đạt được ${completedCount} trên ${TOTAL_SENTENCES} điểm.</p><div class="button-group"><button class="btn-check" onclick="resetGame()">Chơi lại</button>${reviewButtonHTML}</div>`;
-                        } else {
-                            updateGameScreen();
-                            playSentence();
-                            startAutoPlay();
-                        }
-                    }, 2000);
+                        handleGameProgression();
+                    }, 3000); // Chờ lâu hơn một chút để người dùng đọc thông báo
                 }
             }
         }
 
-        function updateGameScreen() {
-            if (document.getElementById('userInput')) {
-                const currentData = sentences[currentSentenceIndex];
-                document.getElementById('userInput').value = '';
-                document.getElementById('vietnamese-translation').textContent = currentData.vi;
-                document.getElementById('hint').textContent = '';
-                document.getElementById('result').textContent = '';
-                document.getElementById('question-counter').textContent = `Câu ${currentSentenceIndex + 1} / ${TOTAL_SENTENCES}`;
-                document.getElementById('score-counter').textContent = `Điểm: ${completedCount}`;
-                const checkBtn = document.getElementById('checkBtn');
-                if (checkBtn) checkBtn.disabled = false;
-                const hintBtn = document.getElementById('hintBtn');
-                if (hintBtn) hintBtn.disabled = false;
-                const playSoundBtn = document.getElementById('playSoundBtn');
-                if (playSoundBtn) playSoundBtn.disabled = false;
+        /**
+         * Xử lý tiến trình game (chuyển câu hoặc kết thúc chủ đề).
+         */
+        function handleGameProgression() {
+            if (currentSentenceIndex >= currentTopicSentences.length) {
+                // Hoàn thành Chủ đề
+                completedTopics[currentTopicId] = true;
+                saveProgress();
+                showTopicCompletionScreen();
+            } else {
+                // Câu tiếp theo
+                // Reset bộ đếm tự động phát âm
+                autoPlayCount = 0; 
+                wrongAttempts = 0; // Đảm bảo reset cả wrongAttempts
+                updateGameScreen();
+                playSentence(false); // Phát âm lần đầu tiên
+                startAutoPlay(); // Bắt đầu bộ đếm tự động
             }
         }
 
-        function showHint() {
-            document.getElementById('hint').innerHTML = `Gợi ý: ${sentences[currentSentenceIndex].en}`;
+        /**
+         * Hiển thị màn hình chúc mừng hoàn thành chủ đề.
+         */
+        function showTopicCompletionScreen() {
+            stopAutoPlay();
+            speechSynthesis.cancel();
+            
+            const topicData = TOPICS_DATA[currentTopicId];
+            const totalQuestions = currentTopicSentences.length;
+            const mistakes = incorrectAnswers[currentTopicId] ? incorrectAnswers[currentTopicId].length : 0;
+
+            let reviewButtonHTML = '';
+            if (mistakes > 0) {
+                reviewButtonHTML = `<button class="btn-hint" onclick="showReviewModal()">Xem lại ${mistakes} lỗi sai</button>`;
+            }
+
+            const gameContainer = document.getElementById('game-container');
+            gameContainer.innerHTML = `
+                <h1 class="text-success-color mb-4">CHÚC MỪNG, ${playerName.toUpperCase()}!</h1>
+                <h2 class="text-primary-dark">${topicData.name}</h2>
+                <p class="text-xl font-bold">Bạn đã hoàn thành chủ đề này!</p>
+                <div class="progress-display mx-auto w-full max-w-sm flex-col space-y-2 mt-4 mb-6">
+                    <p>Tổng số câu: ${totalQuestions}</p>
+                    <p class="text-success-color">Trả lời đúng: ${completedCount} câu</p>
+                    <p class="text-error-color">Cần ôn tập: ${mistakes} câu</p>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-topic" onclick="showTopicSelectionScreen()">Chọn Chủ Đề Khác</button>
+                    ${reviewButtonHTML}
+                    <button class="btn-reset" onclick="startGame(currentTopicId)">Luyện tập lại</button>
+                </div>
+            `;
         }
-        
+
+        /**
+         * Cập nhật UI game cho câu hỏi hiện tại.
+         */
+        function updateGameScreen() {
+            const userInputEl = document.getElementById('userInput');
+            const translationEl = document.getElementById('vietnamese-translation');
+            const hintEl = document.getElementById('hint');
+            const resultEl = document.getElementById('result');
+            const questionCounterEl = document.getElementById('question-counter');
+            const scoreCounterEl = document.getElementById('score-counter');
+            const checkBtn = document.getElementById('checkBtn');
+            const hintBtn = document.getElementById('hintBtn');
+            const playSoundBtn = document.getElementById('playSoundBtn');
+            
+            if (userInputEl && translationEl) {
+                const currentData = currentTopicSentences[currentSentenceIndex];
+                userInputEl.value = '';
+                translationEl.textContent = currentData.vi;
+                if (hintEl) hintEl.textContent = '';
+                if (resultEl) resultEl.textContent = '';
+                if (questionCounterEl) questionCounterEl.textContent = `Câu ${currentSentenceIndex + 1} / ${currentTopicSentences.length}`;
+                if (scoreCounterEl) scoreCounterEl.textContent = `Điểm: ${completedCount}`;
+                
+                if (checkBtn) checkBtn.disabled = false;
+                if (hintBtn) hintBtn.disabled = false;
+                if (playSoundBtn) playSoundBtn.disabled = false;
+                
+                updatePlayButtonText(); // Cập nhật nút nghe lại
+                
+                userInputEl.focus();
+            }
+        }
+
+        /**
+         * Hiển thị gợi ý và thay đổi nội dung nút.
+         */
+        function showHint() {
+            const hintEl = document.getElementById('hint');
+            const hintBtn = document.getElementById('hintBtn');
+            if (hintEl) hintEl.innerHTML = `<strong>Gợi ý:</strong> ${currentTopicSentences[currentSentenceIndex].en}`;
+            if (hintBtn) hintBtn.textContent = 'Đang xem gợi ý...';
+        }
+
+        /**
+         * Xóa gợi ý và khôi phục nội dung nút.
+         */
         function clearHint() {
             const hintEl = document.getElementById('hint');
+            const hintBtn = document.getElementById('hintBtn');
             if(hintEl) {
                 hintEl.innerHTML = '';
             }
-        }
-        // New function to display a custom error message
-        function showNameError() {
-            const nameErrorEl = document.getElementById('name-error');
-            if (nameErrorEl) {
-                nameErrorEl.textContent = "Vui lòng nhập tên của bạn!";
+            if (hintBtn) {
+                 hintBtn.textContent = 'Gợi ý';
             }
         }
-        // New function to clear the name error message
+        
+        /**
+         * Xóa thông báo lỗi nhập tên.
+         */
         function clearNameError() {
             const nameErrorEl = document.getElementById('name-error');
             if (nameErrorEl) {
                 nameErrorEl.textContent = "";
             }
         }
-        
+
+        /**
+         * Xử lý nhập tên và chuyển sang màn hình chọn chủ đề.
+         */
         function submitName() {
             const nameInput = document.getElementById('playerNameInput');
             playerName = nameInput.value.trim();
             if (playerName) {
+                localStorage.setItem('playerName', playerName); // Lưu tên người chơi
                 clearNameError();
-                startGame();
+                showTopicSelectionScreen();
             } else {
-                showNameError();
+                const nameErrorEl = document.getElementById('name-error');
+                if (nameErrorEl) nameErrorEl.textContent = "Vui lòng nhập tên của bạn!";
             }
         }
 
-        function startGame() {
-            wrongAttempts = 0;
+        /**
+         * Hiển thị màn hình chọn chủ đề.
+         */
+        function showTopicSelectionScreen() {
+            stopAutoPlay();
+            speechSynthesis.cancel();
+            document.getElementById('reviewModal').classList.remove('open');
+
+            const gameContainer = document.getElementById('game-container');
+            let topicCardsHTML = '';
+            
+            Object.keys(TOPICS_DATA).forEach(topicId => {
+                const topic = TOPICS_DATA[topicId];
+                const isCompleted = completedTopics[topicId];
+                const mistakes = incorrectAnswers[topicId] ? incorrectAnswers[topicId].length : 0;
+                
+                let badgeHTML = '';
+                if (isCompleted) {
+                    badgeHTML = `<span class="completed-badge bg-success-color">HOÀN THÀNH</span>`;
+                } else if (mistakes > 0) {
+                    badgeHTML = `<span class="completed-badge bg-error-color">LỖI SAI (${mistakes})</span>`;
+                }
+
+                topicCardsHTML += `
+                    <div class="topic-card" onclick="startGame('${topicId}')">
+                        ${badgeHTML}
+                        <h3>${topic.name}</h3>
+                        <p>${topic.sentences.length} câu hỏi. ${isCompleted ? 'Đã hoàn thành!' : 'Sẵn sàng để học!'}</p>
+                    </div>
+                `;
+            });
+
+            gameContainer.innerHTML = `
+                <h2>Chào mừng, ${playerName}!</h2>
+                <p class="text-lg text-primary-dark font-semibold">Chọn chủ đề để bắt đầu luyện tập chính tả:</p>
+                <div class="topic-grid">
+                    ${topicCardsHTML}
+                </div>
+                <div class="mt-8">
+                    <button class="btn-reset" onclick="resetGame()">Đổi Tên/Chơi Lại Toàn Bộ</button>
+                </div>
+            `;
+        }
+
+        /**
+         * Khởi động trò chơi cho một chủ đề cụ thể.
+         */
+        function startGame(topicId) {
+            currentTopicId = topicId;
+            currentTopicSentences = TOPICS_DATA[topicId].sentences;
             currentSentenceIndex = 0;
             completedCount = 0;
-            incorrectAnswers = [];
-            const currentData = sentences[currentSentenceIndex];
-            document.getElementById('game-container').innerHTML = `
-                <h1>Playground Fun</h1>
-                <p>Listen and type what you hear.<span class="instruction-vi">Hãy lắng nghe và gõ lại câu bạn nghe được.</span></p>
-                <p id="vietnamese-translation">${currentData.vi}</p>
-                <input type="text" id="userInput" placeholder="Gõ câu trả lời tại đây...">
+            wrongAttempts = 0;
+            autoPlayCount = 0; // Reset số lần tự động phát
+
+            const totalQuestions = currentTopicSentences.length;
+            const topicName = TOPICS_DATA[topicId].name;
+            
+            const gameContainer = document.getElementById('game-container');
+            if (!gameContainer) return;
+
+            gameContainer.innerHTML = `
+                <h2 class="text-primary-dark">${topicName}</h2>
+                <p class="text-sm md:text-base text-gray-600 mb-4">
+                    <strong class="text-error-color font-bold">Lưu ý:</strong> Câu sẽ được tự động đọc ${MAX_AUTOPLAY_COUNT} lần, sau đó bạn phải bấm nút Nghe lại.
+                </p>
+                
+                <p id="vietnamese-translation" class="select-none"></p>
+                <input type="text" id="userInput" placeholder="Gõ câu trả lời tại đây..." autofocus>
+                
                 <div class="button-group">
-                    <button id="playSoundBtn" class="btn-play" onclick="playSentence()">&#9658; Nghe lại</button>
+                    <!-- Nút playSentence(true) để báo đây là hành động bấm nút, không bị giới hạn 3 lần -->
+                    <button id="playSoundBtn" class="btn-play" onclick="playSentence(true)">▶ Nghe lại (${MAX_AUTOPLAY_COUNT} lượt tự động)</button>
                     <button id="checkBtn" class="btn-check" onclick="checkAnswer()">Kiểm tra</button>
                     <button id="hintBtn" class="btn-hint">Gợi ý</button>
-                    <button id="resetBtn" class="btn-reset" onclick="resetGame()">Chơi lại</button>
+                    <button id="resetBtn" class="btn-reset" onclick="showTopicSelectionScreen()">Chọn Chủ Đề Khác</button>
                 </div>
+                
                 <div class="progress-display">
-                    <p id="question-counter">Câu ${currentSentenceIndex + 1} / ${TOTAL_SENTENCES}</p>
+                    <p id="question-counter">Câu ${currentSentenceIndex + 1} / ${currentTopicSentences.length}</p>
                     <p id="score-counter">Điểm: ${completedCount}</p>
                 </div>
+                
                 <p id="hint"></p>
                 <p id="result"></p>
             `;
+            
+            // Setup event listeners
             const userInputEl = document.getElementById('userInput');
-            userInputEl.addEventListener('keypress', handleKeyPress);
-            userInputEl.addEventListener('focus', clearHint);
-
-            const translationEl = document.getElementById('vietnamese-translation');
-            if (translationEl) {
-                translationEl.addEventListener('copy', (event) => event.preventDefault());
+            if (userInputEl) {
+                userInputEl.addEventListener('keypress', handleKeyPress);
             }
-
             const hintBtn = document.getElementById('hintBtn');
             if (hintBtn) {
+                // Sử dụng sự kiện mousedown/touchstart để hiện gợi ý (nhấn giữ)
                 hintBtn.addEventListener('mousedown', showHint);
                 hintBtn.addEventListener('mouseup', clearHint);
+                hintBtn.addEventListener('mouseleave', clearHint);
                 hintBtn.addEventListener('touchstart', (e) => {
                     e.preventDefault();
                     showHint();
@@ -633,36 +952,80 @@
                 hintBtn.addEventListener('touchend', clearHint);
             }
 
-            playSentence();
+            updateGameScreen();
+            playSentence(false); // Phát âm lần đầu
             startAutoPlay();
         }
 
+        /**
+         * Reset game về màn hình nhập tên ban đầu.
+         */
         function resetGame() {
-            stopAutoPlay();
-            speechSynthesis.cancel();
-            document.getElementById('game-container').innerHTML = `
-                <h1>Welcome to Playground Fun!</h1>
-                <p>Please enter your name to start.</p>
-                <input type="text" id="playerNameInput" placeholder="Your Name" value="${playerName}">
-                <p id="name-error" class="error-message"></p>
-                <button class="btn-check" onclick="submitName()">Start Game</button>
-            `;
+            // Xóa tên người chơi khỏi localStorage
+            localStorage.removeItem('playerName');
+            
+            playerName = '';
+            // Tùy chọn xóa localStorage nếu muốn reset hoàn toàn tiến độ:
+            // localStorage.removeItem('completedTopics');
+            // localStorage.removeItem('incorrectAnswers');
+            showInitialScreen();
         }
-        
+
+        /**
+         * Hiển thị màn hình khởi động ban đầu.
+         */
+        function showInitialScreen() {
+            const gameContainer = document.getElementById('game-container');
+            gameContainer.innerHTML = `
+                <h1>Viết Chính Tả Câu Dùng Từ Vựng IOE K3</h1>
+                <p class="text-lg text-gray-700 font-semibold mb-5">
+                    Luyện nghe và viết chính tả câu tiếng Anh theo chủ đề.
+                </p>
+                <p>Vui lòng nhập tên để bắt đầu:</p>
+                <input type="text" id="playerNameInput" placeholder="Tên của bạn" value="${playerName}">
+                <p id="name-error" class="error-message"></p>
+                <button class="btn-check" onclick="submitName()">Bắt đầu</button>
+            `;
+            document.getElementById('playerNameInput').focus();
+        }
+
+        /**
+         * Hiển thị modal xem lại các câu sai của chủ đề hiện tại.
+         */
         function showReviewModal() {
             const modal = document.getElementById('reviewModal');
-            const list = document.getElementById('mistakeList');
+            const list = modal.querySelector('#mistakeList');
+            if (!modal || !list) return;
+
+            const mistakes = incorrectAnswers[currentTopicId] || [];
             list.innerHTML = '';
-            incorrectAnswers.forEach(item => {
+            mistakes.forEach(item => {
                 const listItem = document.createElement('li');
-                listItem.innerHTML = `<strong>Đúng:</strong> ${item.en}<br><em>${item.vi}</em>`;
+                listItem.innerHTML = `
+                    <strong class="text-lg text-primary-dark">Câu Đúng:</strong> ${item.en}<br>
+                    <em class="text-sm text-gray-700">(${item.vi})</em>
+                `;
                 list.appendChild(listItem);
             });
-            modal.style.display = 'flex';
+
+            // Cập nhật tiêu đề modal
+            const modalTitle = modal.querySelector('h2');
+            if (modalTitle) modalTitle.textContent = `Xem Lại Lỗi Sai (${TOPICS_DATA[currentTopicId].name})`;
+
+            // Tạo nút chơi lại ngay trong modal
+            const modalButtonGroup = modal.querySelector('.button-group');
+            if (modalButtonGroup) {
+                modalButtonGroup.innerHTML = `
+                    <button class="btn-reset" onclick="closeReviewModal()">Đóng</button>
+                    <button class="btn-check" onclick="startGame(currentTopicId)">Luyện tập lại chủ đề</button>
+                `;
+            }
+
+            modal.classList.add('open');
         }
 
         function closeReviewModal() {
-            document.getElementById('reviewModal').style.display = 'none';
+            document.getElementById('reviewModal').classList.remove('open');
         }
 
         function handleKeyPress(event) {
@@ -671,6 +1034,19 @@
                 checkAnswer();
             }
         }
+        
+        // Modal cơ bản cho Review Mistakes
+        window.onload = function() {
+            // Xử lý logic khởi động game
+            const savedName = localStorage.getItem('playerName');
+            if (savedName) {
+                playerName = savedName;
+                showTopicSelectionScreen();
+            } else {
+                showInitialScreen();
+            }
+        };
+
     </script>
 </body>
 </html>
